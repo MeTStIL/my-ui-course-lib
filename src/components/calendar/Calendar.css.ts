@@ -1,9 +1,9 @@
-import { globalStyle, style } from '@vanilla-extract/css';
+import { style } from '@vanilla-extract/css';
 import { themeVars } from '../../theme';
 
 export const root = style({
   boxSizing: 'border-box',
-  width: '286px',
+  width: `calc(7 * ${themeVars.calendar.daySize} + 2 * ${themeVars.calendar.padding} + 2px)`,
   backgroundColor: themeVars.calendar.bg,
   border: `1px solid ${themeVars.calendar.border}`,
   borderRadius: themeVars.calendar.radius,
@@ -21,7 +21,7 @@ export const header = style({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
-  height: '36px',
+  height: themeVars.calendar.daySize,
   width: '100%',
 });
 
@@ -37,9 +37,9 @@ export const navButton = style({
   display: 'inline-flex',
   alignItems: 'center',
   justifyContent: 'center',
-  width: '36px',
-  height: '36px',
-  minWidth: '36px',
+  width: themeVars.calendar.daySize,
+  height: themeVars.calendar.daySize,
+  minWidth: themeVars.calendar.daySize,
   padding: '0',
   borderRadius: themeVars.calendar.dayRadius,
   border: `1px solid ${themeVars.calendar.navButtonBorder}`,
@@ -67,14 +67,13 @@ export const navButton = style({
   },
 });
 
-// TODO: убрать в компоненту
-globalStyle(`[dir="rtl"] ${navButton} svg`, {
+export const navIconRtl = style({
   transform: 'scaleX(-1)',
 });
 
 export const weekdays = style({
   display: 'grid',
-  gridTemplateColumns: 'repeat(7, 36px)',
+  gridTemplateColumns: `repeat(7, ${themeVars.calendar.daySize})`,
   height: '28px',
   alignItems: 'center',
   justifyItems: 'center',
@@ -98,22 +97,21 @@ export const weeks = style({
 
 export const weekRow = style({
   display: 'grid',
-  gridTemplateColumns: 'repeat(7, 36px)',
-  height: '36px',
+  gridTemplateColumns: `repeat(7, ${themeVars.calendar.daySize})`,
+  height: themeVars.calendar.daySize,
   alignItems: 'center',
   justifyItems: 'center',
 });
 
 export const emptyCell = style({
-  width: '36px',
-  height: '36px',
+  width: themeVars.calendar.daySize,
+  height: themeVars.calendar.daySize,
   visibility: 'hidden',
 });
 
 export const dayCell = style({
-  // TODO: в обдуманную переменную
-  width: '36px',
-  height: '36px',
+  width: themeVars.calendar.daySize,
+  height: themeVars.calendar.daySize,
   display: 'inline-flex',
   flexDirection: 'column',
   alignItems: 'center',
@@ -204,7 +202,7 @@ export const footer = style({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
-  height: '36px',
+  height: themeVars.calendar.daySize,
   gap: '8px',
 });
 

@@ -47,6 +47,7 @@ export type TCalendarTokens = {
   weekendText: string;
   divider: string;
 
+  daySize: string;
   dayRadius: string;
   dayText: string;
   dayHoverBg: string;

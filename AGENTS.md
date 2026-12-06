@@ -10,8 +10,8 @@
 - **Публикация:** Не публикуется в npm-реестр (разрабатывается локально для обучения и портфолио).
 - **Подход к коду:** Максимум самостоятельной реализации (self-made). Сторонние тяжелые библиотеки компонентов не используются.
 - **Документация и витрина:**
-  - Текущая витрина: интерактивная матрица состояний и пропсов в [`src/App.tsx`](src/App.tsx).
-  - В будущем: планируется интеграция **Storybook**.
+  - Основная интерактивная витрина и документация: **Storybook** (`npm run storybook`). Истории хранятся рядом с компонентами в файлах `<ComponentName>.stories.tsx`, с глобальными переключателями темы (`light` / `dark`) и локали (`ru-RU` / `en-US` / `ar-EG`) в [`.storybook/preview.tsx`](.storybook/preview.tsx).
+  - Вспомогательная витрина в [`src/App.tsx`](src/App.tsx) сохранена с пометкой о переходе на Storybook.
 
 ---
 
@@ -51,14 +51,15 @@
 
 ## 4. Архитектура компонентов (Golden Standard)
 
-Каждый компонент изолируется в отдельной папке внутри `src/components/<component-name>/` и состоит из 4 обязательных файлов:
+Каждый компонент изолируется в отдельной папке внутри `src/components/<component-name>/` и состоит из 5 обязательных файлов:
 
 ```text
 src/components/<component-name>/
-├── <ComponentName>.tsx       # Реализация компонента
-├── interface.ts              # Типы, интерфейсы и константы пропсов
-├── <ComponentName>.css.ts    # Стили (Vanilla Extract)
-└── index.ts                  # Точка публичного реэкспорта компонента
+├── <ComponentName>.tsx          # Реализация компонента
+├── interface.ts                 # Типы, интерфейсы и константы пропсов
+├── <ComponentName>.css.ts       # Стили (Vanilla Extract)
+├── <ComponentName>.stories.tsx  # Истории и автодокументация для Storybook
+└── index.ts                     # Точка публичного реэкспорта компонента
 ```
 
 ### 3.1. Соглашения по типам (`interface.ts`)
@@ -98,6 +99,12 @@ src/components/<component-name>/
   export type * from './interface';
   ```
 - Централизованный экспорт: каждый новый компонент **обязательно** экспортируется наружу через [`src/components/index.ts`](src/components/index.ts).
+
+### 3.4. Соглашения по Storybook (`<ComponentName>.stories.tsx`)
+- В `meta` задавать `title: 'Components/<ComponentName>'`, `component`, `tags: ['autodocs']` для генерации страницы документации и интерактивных Controls.
+- Первой историей оформлять `Playground` (интерактивное переключение пропсов через Controls), а далее — отдельные истории с одиночными примерами ключевых вариантов и состояний.
+- Для колбэков в `args` использовать `fn()` из `'storybook/test'`.
+- Не дублировать в историях ручные переключатели темы и локали: их обеспечивают глобальные декораторы и тулбар в [`.storybook/preview.tsx`](.storybook/preview.tsx).
 
 ---
 
@@ -139,11 +146,31 @@ src/components/<component-name>/
    - `src/components/<name>/interface.ts` (типы с префиксом `T`, пропсы, полиморфизм).
    - `src/components/<name>/<Name>.css.ts` (стилизация через Vanilla Extract).
    - `src/components/<name>/<Name>.tsx` (реализация с `displayName`, `Record`-маппингами, `ReactElement`).
+   - `src/components/<name>/<Name>.stories.tsx` (интерактивная история `Playground` + отдельные примеры вариантов/состояний).
    - `src/components/<name>/index.ts` (реэкспорт).
 2. **Зарегистрировать в дизайн-системе:**
    - Экспортировать компонент и типы в [`src/components/index.ts`](src/components/index.ts).
 3. **Обновить витрину:**
-   - Добавить секцию с демонстрацией вариантов, размеров и состояний в [`src/App.tsx`](src/App.tsx).
+   - Убедиться, что истории корректно отображаются в Storybook (в том числе в тёмной теме и доступных локалях). При необходимости обновить вспомогательную витрину в [`src/App.tsx`](src/App.tsx).
 4. **Обязательная валидация (выполнить команды в терминале):**
    - `npm run lint` — проверка ESLint и сортировки импортов (должно быть 0 ошибок).
    - `npm run build` — проверка типов TypeScript (`tsc -b`) и сборки Vite (должно успешно собраться).
+   - `npm run build-storybook` — проверка сборки Storybook (должно успешно собраться).
+
+<!-- BEGIN:storybook-skills -->
+<!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
+
+## Storybook
+
+For every change to how the UI looks (you create, change, or delete a component, story, style, theme, or design token), follow these steps in order. First invoke the Storybook skills of steps 1 and 2, before you edit any file. Then follow each skill at its step.
+
+1. `/component-docs`: look up the components to reuse, with their props and usage examples, before you edit any file.
+2. `/write-stories`: every component you create or change gets stories, written with the current best practices for this Storybook version and this project.
+3. To test stories in the CLI run:
+   ```sh
+   npx storybook tools test run [files...]   # every story, or these story files
+   npx storybook tools test run --changed    # the stories your changes affect
+   ```
+4. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
+
+<!-- END:storybook-skills -->

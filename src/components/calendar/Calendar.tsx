@@ -238,9 +238,10 @@ export const Calendar = ({
   }, [autoFocus, focusDateInDom, focusedDate]);
 
   const today = useMemo(() => new Date(), []);
+  const navIconClassName = dir === 'rtl' ? styles.navIconRtl : undefined;
 
   return (
-    <div className={clsx(styles.root, className)} role="group" aria-labelledby={labelId} {...otherProps}>
+    <div dir={dir} className={clsx(styles.root, className)} role="group" aria-labelledby={labelId} {...otherProps}>
       <header className={styles.header}>
         <Button
           type="button"
@@ -250,7 +251,7 @@ export const Calendar = ({
           onClick={goToPrevMonth}
           aria-label={messages.calendar.prevMonth}
         >
-          <ChevronLeftIcon />
+          <ChevronLeftIcon className={navIconClassName} />
         </Button>
 
         <span id={labelId} className={styles.headerTitle} aria-live="polite">
@@ -265,7 +266,7 @@ export const Calendar = ({
           onClick={goToNextMonth}
           aria-label={messages.calendar.nextMonth}
         >
-          <ChevronRightIcon />
+          <ChevronRightIcon className={navIconClassName} />
         </Button>
       </header>
 
