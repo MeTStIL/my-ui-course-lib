@@ -6,12 +6,13 @@ import reactCompiler from 'eslint-plugin-react-compiler';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
+import storybook from 'eslint-plugin-storybook';
 import unusedImports from 'eslint-plugin-unused-imports';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules'] },
+  { ignores: ['dist', 'node_modules', 'storybook-static'] },
   {
     files: ['src/**/*.{ts,tsx}'],
     extends: [
@@ -94,8 +95,12 @@ export default tseslint.config(
   },
   {
     // Отключение type-checked правил для конфигурационных файлов вне src/
-    files: ['*.{js,mjs,ts}'],
+    files: ['*.{js,mjs,ts}', '.storybook/**/*.{ts,tsx}'],
     extends: [tseslint.configs.disableTypeChecked],
+    languageOptions: {
+      parser: tseslint.parser,
+    },
   },
   eslintConfigPrettier,
+  storybook.configs['flat/recommended'],
 );

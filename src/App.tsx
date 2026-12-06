@@ -50,6 +50,10 @@ const App = (): ReactElement => {
       <header className="showcase-header">
         <h1>MeTStIL Design-system</h1>
         <p>Коллекция компонентов учебной дизайн-системы</p>
+        <div className="storybook-note">
+          Интерактивная документация и витрина компонентов теперь доступны в <strong>Storybook</strong> — запуск
+          командой <code>npm run storybook</code> (порт <code>6006</code>).
+        </div>
       </header>
 
       <main>

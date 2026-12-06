@@ -43,6 +43,7 @@ export const themeVars = createThemeContract({
     weekendText: null,
     divider: null,
 
+    daySize: null,
     dayRadius: null,
     dayText: null,
     dayHoverBg: null,
@@ -108,6 +109,7 @@ const lightTokens = {
     weekendText: '#a1a1aa',
     divider: '#e4e4e7',
 
+    daySize: '36px',
     dayRadius: '8px',
     dayText: '#18181b',
     dayHoverBg: '#f4f4f5',
@@ -173,6 +175,7 @@ const darkTokens = {
     weekendText: '#71717a',
     divider: '#27272a',
 
+    daySize: '36px',
     dayRadius: '8px',
     dayText: '#ffffff',
     dayHoverBg: '#27272a',
